@@ -35,8 +35,25 @@ export function InventoryPanel({
   );
 
   useEffect(() => {
-    swiperRef.current?.slideTo(0, 0);
-  }, [filteredItems]);
+    const swiperInstance = swiperRef.current;
+    if (!swiperInstance) {
+      return;
+    }
+
+    swiperInstance.slideTo(0, 0);
+  }, [activeFilter]);
+
+  useEffect(() => {
+    const swiperInstance = swiperRef.current;
+    if (!swiperInstance) {
+      return;
+    }
+
+    const lastPageIndex = Math.max(itemPages.length - 1, 0);
+    if (currentPage > lastPageIndex) {
+      swiperInstance.slideTo(lastPageIndex, 0);
+    }
+  }, [currentPage, itemPages.length]);
 
   return (
     <section className="panel" aria-label="Inventory panel">

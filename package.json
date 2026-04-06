@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "correct": "npm run format && npm run lint",
     "lint": "eslint . --fix",
     "doctor:check": "npx -y react-doctor@latest . --verbose --yes --no-lint --fail-on warning"
   },
