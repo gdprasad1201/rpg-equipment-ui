@@ -27,6 +27,7 @@ export function InventoryPanel({
   previewItem,
 }) {
   const swiperRef = useRef(null);
+  const targetPageRef = useRef(0);
   const [currentPage, setCurrentPage] = useState(0);
 
   const itemPages = useMemo(
@@ -40,6 +41,7 @@ export function InventoryPanel({
       return;
     }
 
+    targetPageRef.current = 0;
     swiperInstance.slideTo(0, 0);
   }, [activeFilter]);
 
@@ -50,10 +52,14 @@ export function InventoryPanel({
     }
 
     const lastPageIndex = Math.max(itemPages.length - 1, 0);
-    if (currentPage > lastPageIndex) {
-      swiperInstance.slideTo(lastPageIndex, 0);
+    const targetPage = Math.min(targetPageRef.current, lastPageIndex);
+
+    if (swiperInstance.activeIndex !== targetPage) {
+      swiperInstance.slideTo(targetPage, 0);
     }
-  }, [currentPage, itemPages.length]);
+
+    setCurrentPage(targetPage);
+  }, [itemPages]);
 
   return (
     <section className="panel" aria-label="Inventory panel">
@@ -71,11 +77,15 @@ export function InventoryPanel({
               aria-label="Inventory pages"
               className="inventory-swiper"
               onSlideChange={(swiperInstance) => {
-                setCurrentPage(swiperInstance.activeIndex);
+                const page = swiperInstance.activeIndex;
+                targetPageRef.current = page;
+                setCurrentPage(page);
               }}
               onSwiper={(swiperInstance) => {
                 swiperRef.current = swiperInstance;
-                setCurrentPage(swiperInstance.activeIndex);
+                const page = swiperInstance.activeIndex;
+                targetPageRef.current = page;
+                setCurrentPage(page);
               }}
               slidesPerView={1}
               spaceBetween={12}
