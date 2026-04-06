@@ -1,0 +1,73 @@
+name: react-doctor
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: react-doctor-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    uses: ./.github/workflows/paths-filter.yml
+
+  react-doctor:
+    name: React Doctor
+    needs: changes
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        if: needs.changes.outputs.react == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Determine diff base
+        if: needs.changes.outputs.react == 'true'
+        id: diff-base
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            git fetch origin "$BASE_REF"
+            echo "base=origin/$BASE_REF" >> "$GITHUB_OUTPUT"
+          elif [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            echo "base=$BEFORE_SHA" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node
+        if: needs.changes.outputs.react == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install Node Dependencies
+        if: needs.changes.outputs.react == 'true'
+        run: npm ci
+
+      - name: Run React Doctor
+        if: needs.changes.outputs.react == 'true'
+        env:
+          DIFF_BASE: ${{ steps.diff-base.outputs.base }}
+        run: |
+          DOCTOR_ARGS=(--yes --fail-on error)
+          [ -n "$DIFF_BASE" ] && DOCTOR_ARGS+=(--diff "$DIFF_BASE")
+          npm run doctor:check -- "${DOCTOR_ARGS[@]}"
+
+      - name: Skip React Doctor (no relevant changes)
+        if: needs.changes.outputs.react != 'true'
+        run: echo "No React-related files changed. React Doctor check passed."

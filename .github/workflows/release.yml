@@ -1,0 +1,54 @@
+name: release
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [closed]
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Calculate Version
+        id: version
+        run: |
+          YEAR=$(date +%Y)
+
+          # Get all tags for the current year, supporting both YYYY.NN and vYYYY.NN
+          EXISTING_TAGS=$(git tag -l "${YEAR}.*" "v${YEAR}.*" | sed 's/^v//' | sort -V)
+
+          if [ -z "$EXISTING_TAGS" ]; then
+            # No tags for this year yet, start at 01
+            SEQUENCE="01"
+          else
+            # Get the last tag and extract the sequence number
+            LAST_TAG=$(echo "$EXISTING_TAGS" | tail -1)
+            LAST_SEQUENCE=$(echo "$LAST_TAG" | sed "s/${YEAR}\.//" | sed 's/^0*//')
+
+            # Increment and zero-pad
+            NEXT_SEQUENCE=$((LAST_SEQUENCE + 1))
+            SEQUENCE=$(printf "%02d" $NEXT_SEQUENCE)
+          fi
+
+          VERSION="${YEAR}.${SEQUENCE}"
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: GH Release
+        uses: softprops/action-gh-release@v2.6.1
+        with:
+          tag_name: v${{ steps.version.outputs.version }}
+          name: Release v${{ steps.version.outputs.version }}
+          generate_release_notes: true
+          overwrite_files: true

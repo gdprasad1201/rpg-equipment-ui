@@ -1,0 +1,10 @@
+pre-commit:
+  commands:
+    eslint:
+      priority: 1
+      run: npx eslint --fix {staged_files}
+      glob: "*.{js,jsx,ts,tsx}"
+    prettier:
+      priority: 2
+      run: npx prettier --write {staged_files}
+      glob: "*.{js,jsx,ts,tsx,css}"
