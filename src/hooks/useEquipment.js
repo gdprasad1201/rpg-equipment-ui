@@ -4,6 +4,30 @@ import { items, starterEquipmentIds } from "@/data/items";
 
 const statKeys = ["atk", "def", "hp", "spd"];
 
+const rarityOrder = { common: 0, uncommon: 1, rare: 2, epic: 3, legendary: 4 };
+
+function getSortFn(field, direction) {
+  const dir = direction === "asc" ? 1 : -1;
+  switch (field) {
+    case "name":
+      return (a, b) => dir * a.name.localeCompare(b.name);
+    case "type":
+      return (a, b) =>
+        dir *
+        (a.slot.localeCompare(b.slot) ||
+          a.subcategory.localeCompare(b.subcategory) ||
+          a.name.localeCompare(b.name));
+    case "rarity":
+      return (a, b) => dir * (rarityOrder[a.rarity] - rarityOrder[b.rarity]);
+    case "value":
+      return (a, b) => dir * (a.value - b.value);
+    case "weight":
+      return (a, b) => dir * (a.weight - b.weight);
+    default:
+      return null;
+  }
+}
+
 // Maps item slot names to actual equipment slot IDs (handles ring1/ring2)
 function getEquipSlotIds(itemSlot) {
   if (itemSlot === "ring") return ["ring1", "ring2"];
@@ -42,16 +66,26 @@ export function useEquipment() {
   const [{ equipped, inventory }, setEquipmentState] =
     useState(getStarterState);
   const [activeFilter, setActiveFilter] = useState("all");
+  const [activeSort, setActiveSort] = useState("none");
+  const [sortDirection, setSortDirection] = useState("asc");
   const [hoveredItem, setHoveredItem] = useState(null);
   const [selectedItem, setSelectedItem] = useState(null);
 
   const filteredItems = useMemo(() => {
-    if (activeFilter === "all") {
-      return inventory;
+    let result =
+      activeFilter === "all"
+        ? [...inventory]
+        : inventory.filter((item) => item.slot === activeFilter);
+
+    const sortFn = getSortFn(activeSort, sortDirection);
+    if (sortFn) {
+      result = [...result].sort(sortFn);
+    } else if (sortDirection === "desc") {
+      result = [...result].reverse();
     }
 
-    return inventory.filter((item) => item.slot === activeFilter);
-  }, [activeFilter, inventory]);
+    return result;
+  }, [activeFilter, activeSort, sortDirection, inventory]);
 
   const previewItem = hoveredItem ?? selectedItem;
 
@@ -82,6 +116,14 @@ export function useEquipment() {
 
   const setFilter = (filterValue) => {
     setActiveFilter(filterValue);
+  };
+
+  const setSort = (sortValue) => {
+    setActiveSort(sortValue);
+  };
+
+  const toggleSortDirection = () => {
+    setSortDirection((prev) => (prev === "asc" ? "desc" : "asc"));
   };
 
   const setPreviewFromHover = (item) => {
@@ -148,12 +190,16 @@ export function useEquipment() {
 
   return {
     activeFilter,
+    activeSort,
+    sortDirection,
     equipped,
     equippedForPreview,
     filteredItems,
     inventory,
     previewItem,
     setFilter,
+    setSort,
+    toggleSortDirection,
     setPreviewFromHover,
     clearHoverPreview,
     selectItem,
@@ -187,7 +233,11 @@ function performEquip(state, itemToEquip, targetSlotId) {
   nextEquipped[targetSlotId] = itemToEquip;
 
   // Two-handed weapon conflict: unequip shield when equipping a two-handed weapon
-  if (targetSlotId === "weapon" && itemToEquip.twoHanded && nextEquipped.shield) {
+  if (
+    targetSlotId === "weapon" &&
+    itemToEquip.twoHanded &&
+    nextEquipped.shield
+  ) {
     nextInventory.push(nextEquipped.shield);
     nextEquipped.shield = null;
   }

@@ -9,6 +9,8 @@ const HOVER_CLOSE_DELAY = 100;
 export function EquipmentPage() {
   const {
     activeFilter,
+    activeSort,
+    sortDirection,
     clearHoverPreview,
     equipItem,
     equipItemToSlot,
@@ -19,6 +21,8 @@ export function EquipmentPage() {
     selectItem,
     setFilter,
     setPreviewFromHover,
+    setSort,
+    toggleSortDirection,
     totalStats,
     unequipItem,
   } = useEquipment();
@@ -84,6 +88,8 @@ export function EquipmentPage() {
         />
         <InventoryPanel
           activeFilter={activeFilter}
+          activeSort={activeSort}
+          sortDirection={sortDirection}
           filteredItems={filteredItems}
           onDragEnd={handleDragEnd}
           onDragStart={handleDragStart}
@@ -92,6 +98,8 @@ export function EquipmentPage() {
           onHoverEnd={scheduleClose}
           onHoverStart={handleHoverStart}
           onSelectItem={selectItem}
+          onSortChange={setSort}
+          onDirectionToggle={toggleSortDirection}
           previewItem={previewItem}
         />
       </div>

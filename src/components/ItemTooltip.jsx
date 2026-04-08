@@ -61,6 +61,11 @@ function TooltipCard({ item, label, comparedItem }) {
         <h4 className="ability-name">{item.ability.name}</h4>
         <p className="ability-description">{item.ability.description}</p>
       </div>
+
+      <div className="tooltip-footer">
+        <span className="tooltip-footer-item">&#9878; {item.weight} lbs</span>
+        <span className="tooltip-footer-item">&#9733; {item.value} gp</span>
+      </div>
     </div>
   );
 }

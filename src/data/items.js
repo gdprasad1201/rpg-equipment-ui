@@ -68,6 +68,8 @@ export const items = [
     slot: "weapon",
     rarity: "common",
     twoHanded: true,
+    weight: 6,
+    value: 50,
     icon: greatsword,
     stats: { atk: 8, def: 0, hp: 0, spd: -1 },
     ability: {
@@ -83,6 +85,8 @@ export const items = [
     slot: "weapon",
     rarity: "uncommon",
     twoHanded: true,
+    weight: 6,
+    value: 150,
     icon: greatswordPlusTwo,
     stats: { atk: 12, def: 0, hp: 0, spd: -1 },
     ability: {
@@ -98,6 +102,8 @@ export const items = [
     slot: "weapon",
     rarity: "common",
     twoHanded: true,
+    weight: 2,
+    value: 15,
     icon: makeshiftBow,
     stats: { atk: 6, def: 0, hp: 0, spd: 3 },
     ability: {
@@ -113,6 +119,8 @@ export const items = [
     slot: "weapon",
     rarity: "rare",
     twoHanded: true,
+    weight: 7,
+    value: 500,
     icon: sussurGreatsword,
     stats: { atk: 15, def: 1, hp: 0, spd: -2 },
     ability: {
@@ -129,6 +137,8 @@ export const items = [
     slot: "weapon",
     rarity: "uncommon",
     twoHanded: true,
+    weight: 7,
+    value: 120,
     icon: bloodedGreataxe,
     stats: { atk: 11, def: 0, hp: 0, spd: -2 },
     ability: {
@@ -145,6 +155,8 @@ export const items = [
     slot: "weapon",
     rarity: "uncommon",
     twoHanded: true,
+    weight: 7,
+    value: 180,
     icon: greataxePlusTwo,
     stats: { atk: 13, def: 0, hp: 0, spd: -2 },
     ability: {
@@ -160,6 +172,8 @@ export const items = [
     subcategory: "mace",
     slot: "weapon",
     rarity: "uncommon",
+    weight: 4,
+    value: 140,
     icon: macePlusTwo,
     stats: { atk: 10, def: 1, hp: 0, spd: 0 },
     ability: {
@@ -175,6 +189,8 @@ export const items = [
     subcategory: "mace",
     slot: "weapon",
     rarity: "legendary",
+    weight: 4,
+    value: 4400,
     icon: bloodOfLathander,
     stats: { atk: 14, def: 3, hp: 15, spd: 0 },
     ability: {
@@ -190,6 +206,8 @@ export const items = [
     subcategory: "scimitar",
     slot: "weapon",
     rarity: "common",
+    weight: 3,
+    value: 25,
     icon: scimitar,
     stats: { atk: 6, def: 0, hp: 0, spd: 2 },
     ability: {
@@ -205,6 +223,8 @@ export const items = [
     subcategory: "scimitar",
     slot: "weapon",
     rarity: "rare",
+    weight: 3,
+    value: 400,
     icon: theClover,
     stats: { atk: 10, def: 0, hp: 4, spd: 3 },
     ability: {
@@ -220,6 +240,8 @@ export const items = [
     subcategory: "shortsword",
     slot: "weapon",
     rarity: "common",
+    weight: 2,
+    value: 20,
     icon: shortsword,
     stats: { atk: 5, def: 0, hp: 0, spd: 2 },
     ability: {
@@ -237,6 +259,8 @@ export const items = [
     subcategory: "helm",
     slot: "head",
     rarity: "common",
+    weight: 4,
+    value: 30,
     icon: watchMetalHelm,
     stats: { atk: 0, def: 5, hp: 8, spd: 0 },
     ability: {
@@ -251,6 +275,8 @@ export const items = [
     subcategory: "helm",
     slot: "head",
     rarity: "uncommon",
+    weight: 3,
+    value: 160,
     icon: helmOfArcaneGate,
     stats: { atk: 1, def: 6, hp: 10, spd: 1 },
     ability: {
@@ -266,6 +292,8 @@ export const items = [
     subcategory: "circlet",
     slot: "head",
     rarity: "rare",
+    weight: 1,
+    value: 600,
     icon: diademOfArcaneSynergy,
     stats: { atk: 3, def: 5, hp: 10, spd: 2 },
     ability: {
@@ -281,6 +309,8 @@ export const items = [
     subcategory: "hood",
     slot: "head",
     rarity: "epic",
+    weight: 1,
+    value: 1500,
     icon: assassinOfBhaalCowl,
     stats: { atk: 5, def: 6, hp: 12, spd: 3 },
     ability: {
@@ -298,6 +328,8 @@ export const items = [
     subcategory: "chest",
     slot: "chest",
     rarity: "common",
+    weight: 12,
+    value: 45,
     icon: hideArmourPlusOne,
     stats: { atk: 0, def: 6, hp: 12, spd: 0 },
     ability: {
@@ -313,6 +345,8 @@ export const items = [
     subcategory: "chest",
     slot: "chest",
     rarity: "uncommon",
+    weight: 18,
+    value: 200,
     icon: scaleMailPlusOne,
     stats: { atk: 0, def: 8, hp: 14, spd: -1 },
     ability: {
@@ -327,6 +361,8 @@ export const items = [
     subcategory: "chest",
     slot: "chest",
     rarity: "rare",
+    weight: 25,
+    value: 750,
     icon: plateArmourPlusOne,
     stats: { atk: 0, def: 11, hp: 18, spd: -2 },
     ability: {
@@ -342,6 +378,8 @@ export const items = [
     subcategory: "chest",
     slot: "chest",
     rarity: "epic",
+    weight: 20,
+    value: 1800,
     icon: darkJusticiarMail,
     stats: { atk: 1, def: 13, hp: 22, spd: -1 },
     ability: {
@@ -359,6 +397,8 @@ export const items = [
     subcategory: "boots",
     slot: "feet",
     rarity: "common",
+    weight: 2,
+    value: 15,
     icon: leatherBoots,
     stats: { atk: 0, def: 2, hp: 4, spd: 2 },
     ability: {
@@ -373,6 +413,8 @@ export const items = [
     subcategory: "boots",
     slot: "feet",
     rarity: "uncommon",
+    weight: 2,
+    value: 100,
     icon: bootsOfArcaneBolstering,
     stats: { atk: 0, def: 3, hp: 6, spd: 2 },
     ability: {
@@ -388,6 +430,8 @@ export const items = [
     subcategory: "boots",
     slot: "feet",
     rarity: "rare",
+    weight: 3,
+    value: 450,
     icon: githyankiMetalBoots,
     stats: { atk: 1, def: 5, hp: 10, spd: 3 },
     ability: {
@@ -403,6 +447,8 @@ export const items = [
     subcategory: "boots",
     slot: "feet",
     rarity: "legendary",
+    weight: 2,
+    value: 3600,
     icon: disintegratingNightwalkers,
     stats: { atk: 3, def: 6, hp: 14, spd: 5 },
     ability: {
@@ -420,6 +466,8 @@ export const items = [
     subcategory: "shield",
     slot: "shield",
     rarity: "common",
+    weight: 5,
+    value: 40,
     icon: studdedShield,
     stats: { atk: 0, def: 7, hp: 10, spd: 0 },
     ability: {
@@ -435,6 +483,8 @@ export const items = [
     subcategory: "shield",
     slot: "shield",
     rarity: "legendary",
+    weight: 6,
+    value: 4000,
     icon: kethericsShield,
     stats: { atk: 2, def: 12, hp: 16, spd: -1 },
     ability: {
@@ -452,6 +502,8 @@ export const items = [
     subcategory: "cloak",
     slot: "cloak",
     rarity: "rare",
+    weight: 1,
+    value: 350,
     icon: cloakOfCunningBrume,
     stats: { atk: 1, def: 3, hp: 6, spd: 2 },
     ability: {
@@ -467,6 +519,8 @@ export const items = [
     subcategory: "cloak",
     slot: "cloak",
     rarity: "epic",
+    weight: 1,
+    value: 1200,
     icon: shadeSlayerCloak,
     stats: { atk: 4, def: 4, hp: 8, spd: 3 },
     ability: {
@@ -484,6 +538,8 @@ export const items = [
     subcategory: "gauntlets",
     slot: "hands",
     rarity: "rare",
+    weight: 3,
+    value: 500,
     icon: darkJusticiarGauntlets,
     stats: { atk: 2, def: 5, hp: 8, spd: 0 },
     ability: {
@@ -499,6 +555,8 @@ export const items = [
     subcategory: "bracers",
     slot: "hands",
     rarity: "epic",
+    weight: 2,
+    value: 1400,
     icon: hracknirBracers,
     stats: { atk: 5, def: 5, hp: 10, spd: 2 },
     ability: {
@@ -516,6 +574,8 @@ export const items = [
     subcategory: "ring",
     slot: "ring",
     rarity: "uncommon",
+    weight: 0.1,
+    value: 150,
     icon: ringOfAbsoluteForce,
     stats: { atk: 3, def: 0, hp: 0, spd: 1 },
     ability: {
@@ -531,6 +591,8 @@ export const items = [
     subcategory: "ring",
     slot: "ring",
     rarity: "rare",
+    weight: 0.1,
+    value: 550,
     icon: ringOfEvasion,
     stats: { atk: 0, def: 2, hp: 4, spd: 3 },
     ability: {
@@ -546,6 +608,8 @@ export const items = [
     subcategory: "ring",
     slot: "ring",
     rarity: "rare",
+    weight: 0.1,
+    value: 500,
     icon: ringOfFreeAction,
     stats: { atk: 0, def: 1, hp: 6, spd: 2 },
     ability: {
@@ -561,6 +625,8 @@ export const items = [
     subcategory: "ring",
     slot: "ring",
     rarity: "common",
+    weight: 0.1,
+    value: 40,
     icon: ringOfJumping,
     stats: { atk: 0, def: 0, hp: 2, spd: 2 },
     ability: {
@@ -576,24 +642,25 @@ export const items = [
     subcategory: "ring",
     slot: "ring",
     rarity: "epic",
+    weight: 0.3,
+    value: 1600,
     icon: ringOfProtection,
     stats: { atk: 0, def: 4, hp: 8, spd: 1 },
     ability: {
       name: "Protection",
-      description:
-        "Gain +1 bonus to armor class and all saving throws.",
+      description: "Gain +1 bonus to armor class and all saving throws.",
     },
   },
 ];
 
 export const starterEquipmentIds = {
-  head: "watch-metal-helm",
-  cloak: null,
-  chest: "hide-armour-plus-one",
-  hands: null,
-  weapon: "greatsword",
-  feet: "leather-boots",
-  shield: "studded-shield",
-  ring1: null,
-  ring2: null,
+  head: "assassin-of-bhaal-cowl",
+  cloak: "cloak-of-cunning-brume",
+  chest: "dark-justiciar-mail",
+  hands: "dark-justiciar-gauntlets",
+  weapon: "greatsword-plus-two",
+  feet: "disintegrating-nightwalkers",
+  shield: null,
+  ring1: "ring-of-evasion",
+  ring2: "ring-of-free-action",
 };
