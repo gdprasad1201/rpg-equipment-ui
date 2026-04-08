@@ -38,19 +38,19 @@ function TooltipCard({ item, label, comparedItem }) {
             : null;
 
           const valueClass =
-            delta > 0
-              ? "delta-positive"
-              : delta < 0
-                ? "delta-negative"
-                : "";
+            delta > 0 ? "delta-positive" : delta < 0 ? "delta-negative" : "";
 
           return (
             <div className="tooltip-stat-row" key={key}>
               <span className="tooltip-stat-label">{statLabels[key]}</span>
               <span className={`tooltip-stat-value ${valueClass}`}>
+                {delta > 0 ? (
+                  <span className="delta-arrow">&#9650; </span>
+                ) : null}
+                {delta < 0 ? (
+                  <span className="delta-arrow">&#9660; </span>
+                ) : null}
                 {value}
-                {delta > 0 ? <span className="delta-arrow"> &#9650;</span> : null}
-                {delta < 0 ? <span className="delta-arrow"> &#9660;</span> : null}
               </span>
             </div>
           );

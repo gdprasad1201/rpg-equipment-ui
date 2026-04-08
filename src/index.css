@@ -654,13 +654,13 @@ body {
 
 .tooltip-stat-label {
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .tooltip-stat-value {
   color: var(--text-heading);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
 }
 
 .delta-positive {
@@ -709,7 +709,7 @@ body {
 .ability-name {
   margin: 0;
   font-family: "Cinzel", "Palatino Linotype", Georgia, serif;
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--accent-main);
 }
@@ -717,7 +717,7 @@ body {
 .ability-description {
   margin: 0.15rem 0 0;
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-style: italic;
 }
 
