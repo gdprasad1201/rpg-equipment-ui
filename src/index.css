@@ -205,7 +205,9 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
   position: relative;
 }
 
@@ -410,7 +412,10 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    transform 0.1s ease;
   position: relative;
   padding: 4px;
 }
@@ -429,7 +434,9 @@ body {
 
 .inv-slot.selected {
   border-color: var(--accent-main);
-  box-shadow: 0 0 8px rgba(196, 154, 60, 0.4), var(--shadow-inset);
+  box-shadow:
+    0 0 8px rgba(196, 154, 60, 0.4),
+    var(--shadow-inset);
 }
 
 /* Rarity glow on inventory slots */
@@ -447,32 +454,46 @@ body {
 
 .inv-slot.rarity-epic {
   border-color: var(--rarity-epic);
-  box-shadow: 0 0 6px rgba(138, 68, 187, 0.3), var(--shadow-inset);
+  box-shadow:
+    0 0 6px rgba(138, 68, 187, 0.3),
+    var(--shadow-inset);
 }
 
 .inv-slot.rarity-legendary {
   border-color: var(--rarity-legendary);
-  box-shadow: 0 0 10px rgba(204, 138, 32, 0.35), var(--shadow-inset);
+  box-shadow:
+    0 0 10px rgba(204, 138, 32, 0.35),
+    var(--shadow-inset);
 }
 
 .inv-slot.selected.rarity-common {
-  box-shadow: 0 0 8px rgba(138, 138, 138, 0.4), var(--shadow-inset);
+  box-shadow:
+    0 0 8px rgba(138, 138, 138, 0.4),
+    var(--shadow-inset);
 }
 
 .inv-slot.selected.rarity-uncommon {
-  box-shadow: 0 0 8px rgba(58, 138, 58, 0.4), var(--shadow-inset);
+  box-shadow:
+    0 0 8px rgba(58, 138, 58, 0.4),
+    var(--shadow-inset);
 }
 
 .inv-slot.selected.rarity-rare {
-  box-shadow: 0 0 8px rgba(68, 102, 204, 0.4), var(--shadow-inset);
+  box-shadow:
+    0 0 8px rgba(68, 102, 204, 0.4),
+    var(--shadow-inset);
 }
 
 .inv-slot.selected.rarity-epic {
-  box-shadow: 0 0 10px rgba(138, 68, 187, 0.5), var(--shadow-inset);
+  box-shadow:
+    0 0 10px rgba(138, 68, 187, 0.5),
+    var(--shadow-inset);
 }
 
 .inv-slot.selected.rarity-legendary {
-  box-shadow: 0 0 12px rgba(204, 138, 32, 0.5), var(--shadow-inset);
+  box-shadow:
+    0 0 12px rgba(204, 138, 32, 0.5),
+    var(--shadow-inset);
 }
 
 /* Rarity glow on equipment slots */
@@ -490,12 +511,16 @@ body {
 
 .slot-cell.rarity-epic {
   border-color: var(--rarity-epic);
-  box-shadow: 0 0 6px rgba(138, 68, 187, 0.3), var(--shadow-inset);
+  box-shadow:
+    0 0 6px rgba(138, 68, 187, 0.3),
+    var(--shadow-inset);
 }
 
 .slot-cell.rarity-legendary {
   border-color: var(--rarity-legendary);
-  box-shadow: 0 0 10px rgba(204, 138, 32, 0.35), var(--shadow-inset);
+  box-shadow:
+    0 0 10px rgba(204, 138, 32, 0.35),
+    var(--shadow-inset);
 }
 
 /* Scrollbar styling */
@@ -531,7 +556,9 @@ body {
   width: 280px;
   background: linear-gradient(170deg, #1e1912 0%, #0f0d0a 100%);
   border: 2px solid var(--border-ornate);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8), var(--shadow-inset);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.8),
+    var(--shadow-inset);
   padding: 0.65rem;
   display: flex;
   flex-direction: column;
@@ -678,7 +705,6 @@ body {
   font-size: 0.85rem;
   font-style: italic;
 }
-
 
 .empty-state {
   color: var(--text-subtle);

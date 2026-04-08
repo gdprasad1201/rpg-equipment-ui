@@ -1,11 +1,4 @@
-import {
-  Hand,
-  Shield,
-  Sparkles,
-  Sword,
-  UserCheck,
-  Wind,
-} from "lucide-react";
+import { Hand, Shield, Sparkles, Sword, UserCheck, Wind } from "lucide-react";
 
 const filterButtons = [
   { id: "all", label: "All", icon: Sparkles },

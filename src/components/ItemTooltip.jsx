@@ -3,7 +3,12 @@ import { getRarityLabel, getRarityTextClass } from "@/lib/rarity";
 import { ItemIcon } from "@/components/ItemIcon";
 
 const statKeys = ["atk", "def", "hp", "spd"];
-const statLabels = { atk: "Attack", def: "Defense", hp: "Health", spd: "Speed" };
+const statLabels = {
+  atk: "Attack",
+  def: "Defense",
+  hp: "Health",
+  spd: "Speed",
+};
 const TOOLTIP_GAP = 10;
 
 function TooltipCard({ item, label, comparedItem }) {

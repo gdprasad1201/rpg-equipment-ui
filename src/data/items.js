@@ -88,7 +88,8 @@ export const items = [
     stats: { atk: 15, def: 1, hp: 0, spd: -2 },
     ability: {
       name: "Sussur Bloom",
-      description: "Strikes silence the target, preventing spellcasting for 1 turn.",
+      description:
+        "Strikes silence the target, preventing spellcasting for 1 turn.",
     },
   },
 
@@ -118,7 +119,8 @@ export const items = [
     stats: { atk: 1, def: 4, hp: 5, spd: 0 },
     ability: {
       name: "Arcane Gate",
-      description: "Once per battle, teleport to a visible location within medium range.",
+      description:
+        "Once per battle, teleport to a visible location within medium range.",
     },
   },
   {
@@ -132,7 +134,8 @@ export const items = [
     stats: { atk: 2, def: 3, hp: 6, spd: 1 },
     ability: {
       name: "Arcane Synergy",
-      description: "After inflicting a condition, gain bonus damage equal to your spellcasting modifier.",
+      description:
+        "After inflicting a condition, gain bonus damage equal to your spellcasting modifier.",
     },
   },
   {
@@ -146,7 +149,8 @@ export const items = [
     stats: { atk: 3, def: 2, hp: 4, spd: 3 },
     ability: {
       name: "Bhaal's Embrace",
-      description: "Kills grant invisibility for one turn and restore an action point.",
+      description:
+        "Kills grant invisibility for one turn and restore an action point.",
     },
   },
 
@@ -162,7 +166,8 @@ export const items = [
     stats: { atk: 0, def: 6, hp: 12, spd: 0 },
     ability: {
       name: "Natural Resilience",
-      description: "Grants advantage on Constitution saving throws against poison.",
+      description:
+        "Grants advantage on Constitution saving throws against poison.",
     },
   },
   {
@@ -190,7 +195,8 @@ export const items = [
     stats: { atk: 0, def: 11, hp: 18, spd: -2 },
     ability: {
       name: "Fortress",
-      description: "Incoming critical hits are treated as normal hits once per battle.",
+      description:
+        "Incoming critical hits are treated as normal hits once per battle.",
     },
   },
   {
@@ -204,7 +210,8 @@ export const items = [
     stats: { atk: 1, def: 13, hp: 22, spd: -1 },
     ability: {
       name: "Shar's Aegis",
-      description: "While obscured or in shadow, gain additional armor class and advantage on stealth.",
+      description:
+        "While obscured or in shadow, gain additional armor class and advantage on stealth.",
     },
   },
 
@@ -234,7 +241,8 @@ export const items = [
     stats: { atk: 0, def: 3, hp: 6, spd: 2 },
     ability: {
       name: "Arcane Bolstering",
-      description: "When you cast a cantrip, gain temporary hit points equal to your level.",
+      description:
+        "When you cast a cantrip, gain temporary hit points equal to your level.",
     },
   },
   {
@@ -248,7 +256,8 @@ export const items = [
     stats: { atk: 1, def: 5, hp: 8, spd: 1 },
     ability: {
       name: "Astral Step",
-      description: "Misty Step can be cast once per short rest without expending a spell slot.",
+      description:
+        "Misty Step can be cast once per short rest without expending a spell slot.",
     },
   },
   {
@@ -262,7 +271,8 @@ export const items = [
     stats: { atk: 2, def: 4, hp: 10, spd: 4 },
     ability: {
       name: "Night Walker",
-      description: "Cannot be enwebbed, entangled, or restrained. Gain Misty Step at will.",
+      description:
+        "Cannot be enwebbed, entangled, or restrained. Gain Misty Step at will.",
     },
   },
 
@@ -278,7 +288,8 @@ export const items = [
     stats: { atk: 0, def: 7, hp: 10, spd: 0 },
     ability: {
       name: "Shield Bash",
-      description: "As a bonus action, bash a nearby enemy to knock them off balance.",
+      description:
+        "As a bonus action, bash a nearby enemy to knock them off balance.",
     },
   },
 
@@ -294,7 +305,8 @@ export const items = [
     stats: { atk: 1, def: 3, hp: 6, spd: 2 },
     ability: {
       name: "Cunning Brume",
-      description: "When hit by a melee attack, create a fog cloud around yourself as a reaction.",
+      description:
+        "When hit by a melee attack, create a fog cloud around yourself as a reaction.",
     },
   },
   {
@@ -308,7 +320,8 @@ export const items = [
     stats: { atk: 3, def: 2, hp: 4, spd: 3 },
     ability: {
       name: "Shade Slayer",
-      description: "While hiding, your next attack deals additional necrotic damage and applies vulnerability.",
+      description:
+        "While hiding, your next attack deals additional necrotic damage and applies vulnerability.",
     },
   },
 
@@ -324,7 +337,8 @@ export const items = [
     stats: { atk: 2, def: 5, hp: 8, spd: 0 },
     ability: {
       name: "Umbral Strike",
-      description: "Unarmed and weapon attacks deal additional necrotic damage in darkness.",
+      description:
+        "Unarmed and weapon attacks deal additional necrotic damage in darkness.",
     },
   },
   {
@@ -338,7 +352,8 @@ export const items = [
     stats: { atk: 4, def: 3, hp: 6, spd: 1 },
     ability: {
       name: "Psionic Overload",
-      description: "On a critical hit, deal psychic damage to all nearby enemies.",
+      description:
+        "On a critical hit, deal psychic damage to all nearby enemies.",
     },
   },
 ];

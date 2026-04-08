@@ -9,9 +9,7 @@ export function ItemDetailPanel({ equippedItemForSlot, onEquip, previewItem }) {
       <h2 className="panel-header">Item Details</h2>
       <div className="panel-content">
         {!previewItem ? (
-          <p className="empty-state">
-            Hover or select an item to inspect it.
-          </p>
+          <p className="empty-state">Hover or select an item to inspect it.</p>
         ) : (
           <div className="detail-panel">
             <div className="detail-item-header">
