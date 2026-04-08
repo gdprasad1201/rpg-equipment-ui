@@ -1,12 +1,25 @@
-import { Hand, Shield, Sparkles, Sword, UserCheck, Wind } from "lucide-react";
+import {
+  CircleDot,
+  Crown,
+  Footprints,
+  Hand,
+  ShieldHalf,
+  Shirt,
+  Sparkles,
+  Sword,
+  Wind,
+} from "lucide-react";
 
 const filterButtons = [
   { id: "all", label: "All", icon: Sparkles },
-  { id: "weapons", label: "Weapons", icon: Sword },
-  { id: "armor", label: "Armor", icon: Shield },
-  { id: "cloaks", label: "Cloaks", icon: Wind },
+  { id: "weapon", label: "Weapons", icon: Sword },
+  { id: "head", label: "Head", icon: Crown },
+  { id: "chest", label: "Chest", icon: Shirt },
+  { id: "feet", label: "Feet", icon: Footprints },
+  { id: "shield", label: "Shields", icon: ShieldHalf },
+  { id: "cloak", label: "Cloaks", icon: Wind },
   { id: "hands", label: "Hands", icon: Hand },
-  { id: "equipped", label: "Equipped", icon: UserCheck },
+  { id: "ring", label: "Rings", icon: CircleDot },
 ];
 
 export function FilterTabs({ activeFilter, onFilterChange }) {

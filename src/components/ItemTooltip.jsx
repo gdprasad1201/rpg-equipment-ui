@@ -66,7 +66,7 @@ function TooltipCard({ item, label, comparedItem }) {
 }
 
 export function ItemTooltip({
-  equippedItemForSlot,
+  equippedItemsForSlot,
   item,
   onMouseEnter,
   onMouseLeave,
@@ -100,8 +100,9 @@ export function ItemTooltip({
     tooltip.style.left = `${left}px`;
   }, [position]);
 
-  const showComparison =
-    equippedItemForSlot && equippedItemForSlot.id !== item.id;
+  const hasComparison = equippedItemsForSlot.length > 0;
+  // Compare the new item against the first equipped item for stat deltas
+  const comparedItem = hasComparison ? equippedItemsForSlot[0] : null;
 
   return (
     <div
@@ -112,12 +113,20 @@ export function ItemTooltip({
     >
       <TooltipCard
         item={item}
-        label={showComparison ? "New Item" : "Item"}
-        comparedItem={showComparison ? equippedItemForSlot : null}
+        label={hasComparison ? "New Item" : "Item"}
+        comparedItem={comparedItem}
       />
-      {showComparison ? (
-        <TooltipCard item={equippedItemForSlot} label="Equipped" />
-      ) : null}
+      {equippedItemsForSlot.map((equippedItem, index) => (
+        <TooltipCard
+          item={equippedItem}
+          key={equippedItem.id}
+          label={
+            equippedItemsForSlot.length > 1
+              ? `Equipped (Slot ${index + 1})`
+              : "Equipped"
+          }
+        />
+      ))}
     </div>
   );
 }

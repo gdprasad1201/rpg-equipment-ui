@@ -6,6 +6,8 @@ export const equipmentSlots = [
   { id: "weapon", label: "Weapon", category: "weapons" },
   { id: "feet", label: "Feet", category: "armor" },
   { id: "shield", label: "Shield", category: "armor" },
+  { id: "ring1", label: "Ring", category: "rings" },
+  { id: "ring2", label: "Ring", category: "rings" },
 ];
 
 export const baseStats = {

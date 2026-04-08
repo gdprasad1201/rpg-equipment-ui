@@ -4,6 +4,8 @@ import { ItemCard } from "@/components/ItemCard";
 export function InventoryPanel({
   activeFilter,
   filteredItems,
+  onDragEnd,
+  onDragStart,
   onEquipItem,
   onFilterChange,
   onHoverEnd,
@@ -26,10 +28,11 @@ export function InventoryPanel({
             <div className="inventory-grid">
               {filteredItems.map((item) => (
                 <ItemCard
-                  isEquipped={activeFilter === "equipped"}
                   isSelected={previewItem?.id === item.id}
                   item={item}
                   key={item.id}
+                  onDragEnd={onDragEnd}
+                  onDragStart={onDragStart}
                   onEquip={onEquipItem}
                   onHoverEnd={onHoverEnd}
                   onHoverStart={onHoverStart}

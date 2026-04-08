@@ -171,11 +171,12 @@ body {
 .equipment-body-grid {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  grid-template-rows: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr 1fr;
   grid-template-areas:
-    ".      head   .     "
-    "hands  chest  cloak "
-    "weapon feet   shield";
+    ".      head    .     "
+    "hands  chest   cloak "
+    "ring1  feet    ring2 "
+    "weapon .       shield";
   gap: 6px;
   padding: 0.5rem;
   flex: 1;
@@ -225,10 +226,35 @@ body {
   background: var(--bg-slot);
 }
 
+.slot-cell--valid-target {
+  border-color: var(--accent-main);
+  border-style: dashed;
+  opacity: 0.85;
+}
+
+.slot-cell--drag-over {
+  border-color: var(--accent-main);
+  border-style: solid;
+  background: rgba(196, 154, 60, 0.15);
+  opacity: 1;
+  box-shadow: 0 0 12px rgba(196, 154, 60, 0.4), var(--shadow-inset);
+}
+
+.slot-cell--blocked {
+  border-color: var(--border-slot);
+  background: var(--bg-slot);
+  cursor: default;
+}
+
 .slot-cell .slot-icon {
   width: 64px;
   height: 64px;
   object-fit: contain;
+}
+
+.slot-cell .slot-icon--ghost {
+  opacity: 0.25;
+  filter: grayscale(1);
 }
 
 /* Shared item icon image styling */
@@ -356,7 +382,7 @@ body {
   color: var(--text-subtle);
   padding: 0.4rem 0.65rem;
   font-family: "Cinzel", "Palatino Linotype", Georgia, serif;
-  font-size: 0.65rem;
+  font-size: 0.9rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -418,6 +444,14 @@ body {
     transform 0.1s ease;
   position: relative;
   padding: 4px;
+}
+
+.inv-slot[draggable] {
+  cursor: grab;
+}
+
+.inv-slot[draggable]:active {
+  cursor: grabbing;
 }
 
 .inv-slot .item-icon-img {

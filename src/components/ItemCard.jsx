@@ -5,6 +5,8 @@ import { ItemIcon } from "@/components/ItemIcon";
 export function ItemCard({
   item,
   isSelected,
+  onDragEnd,
+  onDragStart,
   onEquip,
   onHoverStart,
   onHoverEnd,
@@ -26,16 +28,32 @@ export function ItemCard({
     }
   }, [item, onHoverStart]);
 
+  const handleDragStart = useCallback(
+    (e) => {
+      e.dataTransfer.setData("application/json", JSON.stringify(item));
+      e.dataTransfer.effectAllowed = "move";
+      onDragStart(item);
+    },
+    [item, onDragStart],
+  );
+
+  const handleDragEnd = useCallback(() => {
+    onDragEnd();
+  }, [onDragEnd]);
+
   return (
     <div
       ref={ref}
       className={`inv-slot ${getRarityClass(item.rarity)} ${isSelected ? "selected" : ""}`}
+      draggable
       onBlur={onHoverEnd}
+      onClick={() => onSelect(item)}
+      onDoubleClick={() => onEquip(item)}
+      onDragEnd={handleDragEnd}
+      onDragStart={handleDragStart}
       onFocus={handleMouseEnter}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={onHoverEnd}
-      onClick={() => onSelect(item)}
-      onDoubleClick={() => onEquip(item)}
       tabIndex={0}
       title={item.name}
     >

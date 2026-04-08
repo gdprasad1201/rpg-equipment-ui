@@ -1,8 +1,25 @@
-// Weapons
-import greatsword from "@/assets/weapons/180px-Greatsword_Faded.png.webp";
-import greatswordPlusTwo from "@/assets/weapons/180px-Greatsword_PlusTwo_Icon.png.webp";
-import makeshiftBow from "@/assets/weapons/180px-Makeshift_Bow_Faded.png.webp";
-import sussurGreatsword from "@/assets/weapons/180px-Sussur_Greatsword_Icon.png.webp";
+// Weapons — Greatswords
+import greatsword from "@/assets/weapons/greatswords/180px-Greatsword_Faded.png.webp";
+import greatswordPlusTwo from "@/assets/weapons/greatswords/180px-Greatsword_PlusTwo_Icon.png.webp";
+import sussurGreatsword from "@/assets/weapons/greatswords/180px-Sussur_Greatsword_Icon.png.webp";
+
+// Weapons — Greataxes
+import bloodedGreataxe from "@/assets/weapons/greataxes/180px-Blooded_Greataxe_Icon.png.webp";
+import greataxePlusTwo from "@/assets/weapons/greataxes/180px-Greataxe_PlusTwo_Icon.png.webp";
+
+// Weapons — Maces
+import macePlusTwo from "@/assets/weapons/maces/180px-Mace_PlusTwo_Icon.png.webp";
+import bloodOfLathander from "@/assets/weapons/maces/180px-The_Blood_of_Lathander_Icon.png.webp";
+
+// Weapons — Scimitars
+import scimitar from "@/assets/weapons/scimitars/180px-Scimitar_Icon.png.webp";
+import theClover from "@/assets/weapons/scimitars/180px-The_Clover_Faded.png.webp";
+
+// Weapons — Shortbows
+import makeshiftBow from "@/assets/weapons/shortbows/180px-Makeshift_Bow_Faded.png.webp";
+
+// Weapons — Shortswords
+import shortsword from "@/assets/weapons/shortswords/180px-Shortsword_Faded.png.webp";
 
 // Head armor
 import watchMetalHelm from "@/assets/head armor/180px-Item_ARM_Helmet_BG_Watch_Metal_A.png.webp";
@@ -24,6 +41,7 @@ import disintegratingNightwalkers from "@/assets/feet armor/180px-Disintegrating
 
 // Shields
 import studdedShield from "@/assets/shields/180px-Studded_Shield_Icon.png.webp";
+import kethericsShield from "@/assets/shields/180px-Ketheric's_Shield_Icon.png.webp";
 
 // Cloaks
 import cloakOfCunningBrume from "@/assets/cloaks/180px-Cloak_of_Cunning_Brume_Faded.png.webp";
@@ -32,6 +50,13 @@ import shadeSlayerCloak from "@/assets/cloaks/180px-Shade-Slayer_Cloak_Faded.web
 // Hand armor
 import darkJusticiarGauntlets from "@/assets/hand armor/180px-Dark_Justiciar_Gauntlets_Icon.png.webp";
 import hracknirBracers from "@/assets/hand armor/180px-Hr'a'cknir_Bracers_Icon.png.webp";
+
+// Rings
+import ringOfAbsoluteForce from "@/assets/rings/180px-Ring_of_Absolute_Force_Icon.png.webp";
+import ringOfEvasion from "@/assets/rings/180px-Ring_of_Evasion_Icon.png.webp";
+import ringOfFreeAction from "@/assets/rings/180px-Ring_of_Free_Action_Icon.png.webp";
+import ringOfJumping from "@/assets/rings/180px-Ring_of_Jumping_Icon.png.webp";
+import ringOfProtection from "@/assets/rings/180px-Ring_of_Protection_Icon.png.webp";
 
 export const items = [
   // === WEAPONS ===
@@ -42,6 +67,7 @@ export const items = [
     subcategory: "greatsword",
     slot: "weapon",
     rarity: "common",
+    twoHanded: true,
     icon: greatsword,
     stats: { atk: 8, def: 0, hp: 0, spd: -1 },
     ability: {
@@ -56,6 +82,7 @@ export const items = [
     subcategory: "greatsword",
     slot: "weapon",
     rarity: "uncommon",
+    twoHanded: true,
     icon: greatswordPlusTwo,
     stats: { atk: 12, def: 0, hp: 0, spd: -1 },
     ability: {
@@ -67,9 +94,10 @@ export const items = [
     id: "makeshift-bow",
     name: "Makeshift Bow",
     category: "weapons",
-    subcategory: "bow",
+    subcategory: "shortbow",
     slot: "weapon",
     rarity: "common",
+    twoHanded: true,
     icon: makeshiftBow,
     stats: { atk: 6, def: 0, hp: 0, spd: 3 },
     ability: {
@@ -84,12 +112,120 @@ export const items = [
     subcategory: "greatsword",
     slot: "weapon",
     rarity: "rare",
+    twoHanded: true,
     icon: sussurGreatsword,
     stats: { atk: 15, def: 1, hp: 0, spd: -2 },
     ability: {
       name: "Sussur Bloom",
       description:
         "Strikes silence the target, preventing spellcasting for 1 turn.",
+    },
+  },
+  {
+    id: "blooded-greataxe",
+    name: "Blooded Greataxe",
+    category: "weapons",
+    subcategory: "greataxe",
+    slot: "weapon",
+    rarity: "uncommon",
+    twoHanded: true,
+    icon: bloodedGreataxe,
+    stats: { atk: 11, def: 0, hp: 0, spd: -2 },
+    ability: {
+      name: "Blood Frenzy",
+      description:
+        "Gain +2 attack when below 50% HP. Kills restore a small amount of health.",
+    },
+  },
+  {
+    id: "greataxe-plus-two",
+    name: "Greataxe +2",
+    category: "weapons",
+    subcategory: "greataxe",
+    slot: "weapon",
+    rarity: "uncommon",
+    twoHanded: true,
+    icon: greataxePlusTwo,
+    stats: { atk: 13, def: 0, hp: 0, spd: -2 },
+    ability: {
+      name: "Brutal Cleave",
+      description:
+        "Critical hits deal maximum damage instead of rolling bonus dice.",
+    },
+  },
+  {
+    id: "mace-plus-two",
+    name: "Mace +2",
+    category: "weapons",
+    subcategory: "mace",
+    slot: "weapon",
+    rarity: "uncommon",
+    icon: macePlusTwo,
+    stats: { atk: 10, def: 1, hp: 0, spd: 0 },
+    ability: {
+      name: "Concussive Smash",
+      description:
+        "On hit, the target must succeed a Constitution save or be dazed for 1 turn.",
+    },
+  },
+  {
+    id: "blood-of-lathander",
+    name: "The Blood of Lathander",
+    category: "weapons",
+    subcategory: "mace",
+    slot: "weapon",
+    rarity: "legendary",
+    icon: bloodOfLathander,
+    stats: { atk: 14, def: 3, hp: 15, spd: 0 },
+    ability: {
+      name: "Lathander's Blessing",
+      description:
+        "When reduced to 0 HP, regain 2-12 hit points once per long rest. Nearby allies regain 1-6.",
+    },
+  },
+  {
+    id: "scimitar",
+    name: "Scimitar",
+    category: "weapons",
+    subcategory: "scimitar",
+    slot: "weapon",
+    rarity: "common",
+    icon: scimitar,
+    stats: { atk: 6, def: 0, hp: 0, spd: 2 },
+    ability: {
+      name: "Flourish",
+      description:
+        "Light weapon. Can be dual-wielded for a bonus action attack.",
+    },
+  },
+  {
+    id: "the-clover",
+    name: "The Clover",
+    category: "weapons",
+    subcategory: "scimitar",
+    slot: "weapon",
+    rarity: "rare",
+    icon: theClover,
+    stats: { atk: 10, def: 0, hp: 4, spd: 3 },
+    ability: {
+      name: "Lucky Strike",
+      description:
+        "On a natural 19 or 20, the next attack against the same target has advantage.",
+    },
+  },
+  {
+    id: "shortsword",
+    name: "Shortsword",
+    category: "weapons",
+    subcategory: "shortsword",
+    slot: "weapon",
+    rarity: "common",
+    icon: shortsword,
+    stats: { atk: 5, def: 0, hp: 0, spd: 2 },
+    ability: {
+      name: "Nimble Strike",
+      description:
+        "Finesse weapon. Can use Dexterity for attack rolls. Ideal for rogues.",
     },
   },
 
@@ -116,7 +252,7 @@ export const items = [
     slot: "head",
     rarity: "uncommon",
     icon: helmOfArcaneGate,
-    stats: { atk: 1, def: 4, hp: 5, spd: 0 },
+    stats: { atk: 1, def: 6, hp: 10, spd: 1 },
     ability: {
       name: "Arcane Gate",
       description:
@@ -131,7 +267,7 @@ export const items = [
     slot: "head",
     rarity: "rare",
     icon: diademOfArcaneSynergy,
-    stats: { atk: 2, def: 3, hp: 6, spd: 1 },
+    stats: { atk: 3, def: 5, hp: 10, spd: 2 },
     ability: {
       name: "Arcane Synergy",
       description:
@@ -146,7 +282,7 @@ export const items = [
     slot: "head",
     rarity: "epic",
     icon: assassinOfBhaalCowl,
-    stats: { atk: 3, def: 2, hp: 4, spd: 3 },
+    stats: { atk: 5, def: 6, hp: 12, spd: 3 },
     ability: {
       name: "Bhaal's Embrace",
       description:
@@ -253,7 +389,7 @@ export const items = [
     slot: "feet",
     rarity: "rare",
     icon: githyankiMetalBoots,
-    stats: { atk: 1, def: 5, hp: 8, spd: 1 },
+    stats: { atk: 1, def: 5, hp: 10, spd: 3 },
     ability: {
       name: "Astral Step",
       description:
@@ -268,7 +404,7 @@ export const items = [
     slot: "feet",
     rarity: "legendary",
     icon: disintegratingNightwalkers,
-    stats: { atk: 2, def: 4, hp: 10, spd: 4 },
+    stats: { atk: 3, def: 6, hp: 14, spd: 5 },
     ability: {
       name: "Night Walker",
       description:
@@ -290,6 +426,21 @@ export const items = [
       name: "Shield Bash",
       description:
         "As a bonus action, bash a nearby enemy to knock them off balance.",
+    },
+  },
+  {
+    id: "ketherics-shield",
+    name: "Ketheric's Shield",
+    category: "armor",
+    subcategory: "shield",
+    slot: "shield",
+    rarity: "legendary",
+    icon: kethericsShield,
+    stats: { atk: 2, def: 12, hp: 16, spd: -1 },
+    ability: {
+      name: "Ketheric's Resolve",
+      description:
+        "When the wielder has 50% HP or less, gain resistance to all damage until the end of their next turn.",
     },
   },
 
@@ -317,7 +468,7 @@ export const items = [
     slot: "cloak",
     rarity: "epic",
     icon: shadeSlayerCloak,
-    stats: { atk: 3, def: 2, hp: 4, spd: 3 },
+    stats: { atk: 4, def: 4, hp: 8, spd: 3 },
     ability: {
       name: "Shade Slayer",
       description:
@@ -349,11 +500,88 @@ export const items = [
     slot: "hands",
     rarity: "epic",
     icon: hracknirBracers,
-    stats: { atk: 4, def: 3, hp: 6, spd: 1 },
+    stats: { atk: 5, def: 5, hp: 10, spd: 2 },
     ability: {
       name: "Psionic Overload",
       description:
         "On a critical hit, deal psychic damage to all nearby enemies.",
+    },
+  },
+
+  // === RINGS ===
+  {
+    id: "ring-of-absolute-force",
+    name: "Ring of Absolute Force",
+    category: "rings",
+    subcategory: "ring",
+    slot: "ring",
+    rarity: "uncommon",
+    icon: ringOfAbsoluteForce,
+    stats: { atk: 3, def: 0, hp: 0, spd: 1 },
+    ability: {
+      name: "Absolute Force",
+      description:
+        "Thunderwave and Repelling Blast deal additional force damage and push targets further.",
+    },
+  },
+  {
+    id: "ring-of-evasion",
+    name: "Ring of Evasion",
+    category: "rings",
+    subcategory: "ring",
+    slot: "ring",
+    rarity: "rare",
+    icon: ringOfEvasion,
+    stats: { atk: 0, def: 2, hp: 4, spd: 3 },
+    ability: {
+      name: "Evasion",
+      description:
+        "Three charges per long rest: succeed on a failed Dexterity saving throw as a reaction.",
+    },
+  },
+  {
+    id: "ring-of-free-action",
+    name: "Ring of Free Action",
+    category: "rings",
+    subcategory: "ring",
+    slot: "ring",
+    rarity: "rare",
+    icon: ringOfFreeAction,
+    stats: { atk: 0, def: 1, hp: 6, spd: 2 },
+    ability: {
+      name: "Free Action",
+      description:
+        "Cannot be paralyzed or restrained. Difficult terrain does not reduce movement speed.",
+    },
+  },
+  {
+    id: "ring-of-jumping",
+    name: "Ring of Jumping",
+    category: "rings",
+    subcategory: "ring",
+    slot: "ring",
+    rarity: "common",
+    icon: ringOfJumping,
+    stats: { atk: 0, def: 0, hp: 2, spd: 2 },
+    ability: {
+      name: "Enhanced Leap",
+      description:
+        "Triple jump distance. Cast Jump on yourself at will without expending a spell slot.",
+    },
+  },
+  {
+    id: "ring-of-protection",
+    name: "Ring of Protection",
+    category: "rings",
+    subcategory: "ring",
+    slot: "ring",
+    rarity: "epic",
+    icon: ringOfProtection,
+    stats: { atk: 0, def: 4, hp: 8, spd: 1 },
+    ability: {
+      name: "Protection",
+      description:
+        "Gain +1 bonus to armor class and all saving throws.",
     },
   },
 ];
@@ -366,4 +594,6 @@ export const starterEquipmentIds = {
   weapon: "greatsword",
   feet: "leather-boots",
   shield: "studded-shield",
+  ring1: null,
+  ring2: null,
 };

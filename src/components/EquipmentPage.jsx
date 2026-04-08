@@ -11,7 +11,9 @@ export function EquipmentPage() {
     activeFilter,
     clearHoverPreview,
     equipItem,
+    equipItemToSlot,
     equipped,
+    equippedForPreview,
     filteredItems,
     previewItem,
     selectItem,
@@ -22,6 +24,7 @@ export function EquipmentPage() {
   } = useEquipment();
 
   const [tooltipPos, setTooltipPos] = useState(null);
+  const [draggingItem, setDraggingItem] = useState(null);
   const closeTimer = useRef(null);
 
   const cancelClose = useCallback(() => {
@@ -48,9 +51,21 @@ export function EquipmentPage() {
     [cancelClose, setPreviewFromHover],
   );
 
-  const equippedItemForPreviewSlot = previewItem
-    ? equipped[previewItem.slot]
-    : null;
+  const handleDragStart = useCallback((item) => {
+    setDraggingItem(item);
+  }, []);
+
+  const handleDragEnd = useCallback(() => {
+    setDraggingItem(null);
+  }, []);
+
+  const handleDropOnSlot = useCallback(
+    (item, slotId) => {
+      equipItemToSlot(item, slotId);
+      setDraggingItem(null);
+    },
+    [equipItemToSlot],
+  );
 
   return (
     <main className="equipment-app">
@@ -59,13 +74,19 @@ export function EquipmentPage() {
       </div>
       <div className="panel-grid">
         <EquippedPanel
+          draggingItem={draggingItem}
           equipped={equipped}
+          onDropOnSlot={handleDropOnSlot}
+          onHoverEnd={scheduleClose}
+          onHoverStart={handleHoverStart}
           onUnequip={unequipItem}
           totalStats={totalStats}
         />
         <InventoryPanel
           activeFilter={activeFilter}
           filteredItems={filteredItems}
+          onDragEnd={handleDragEnd}
+          onDragStart={handleDragStart}
           onEquipItem={equipItem}
           onFilterChange={setFilter}
           onHoverEnd={scheduleClose}
@@ -74,9 +95,9 @@ export function EquipmentPage() {
           previewItem={previewItem}
         />
       </div>
-      {previewItem && tooltipPos ? (
+      {previewItem && tooltipPos && !draggingItem ? (
         <ItemTooltip
-          equippedItemForSlot={equippedItemForPreviewSlot}
+          equippedItemsForSlot={equippedForPreview}
           item={previewItem}
           onMouseEnter={cancelClose}
           onMouseLeave={scheduleClose}

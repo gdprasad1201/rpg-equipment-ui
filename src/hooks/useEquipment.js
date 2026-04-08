@@ -1,8 +1,24 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { baseStats, equipmentSlots } from "@/data/equipment-slots";
 import { items, starterEquipmentIds } from "@/data/items";
 
 const statKeys = ["atk", "def", "hp", "spd"];
+
+// Maps item slot names to actual equipment slot IDs (handles ring1/ring2)
+function getEquipSlotIds(itemSlot) {
+  if (itemSlot === "ring") return ["ring1", "ring2"];
+  return [itemSlot];
+}
+
+// Check if an item can go into a given equipment slot
+export function canEquipToSlot(item, slotId) {
+  return getEquipSlotIds(item.slot).includes(slotId);
+}
+
+// Check if a two-handed weapon is blocking the shield slot
+export function isShieldBlockedByTwoHanded(equipped) {
+  return !!equipped?.weapon?.twoHanded;
+}
 
 const getStarterState = () => {
   const equipped = {};
@@ -34,14 +50,19 @@ export function useEquipment() {
       return inventory;
     }
 
-    if (activeFilter === "equipped") {
-      return Object.values(equipped).filter(Boolean);
-    }
-
-    return inventory.filter((item) => item.category === activeFilter);
-  }, [activeFilter, equipped, inventory]);
+    return inventory.filter((item) => item.slot === activeFilter);
+  }, [activeFilter, inventory]);
 
   const previewItem = hoveredItem ?? selectedItem;
+
+  // For ring items, return all occupied slots for comparison
+  const equippedForPreview = useMemo(() => {
+    if (!previewItem) return [];
+    const slotIds = getEquipSlotIds(previewItem.slot);
+    return slotIds
+      .filter((id) => equipped[id] && equipped[id].id !== previewItem.id)
+      .map((id) => equipped[id]);
+  }, [previewItem, equipped]);
 
   const totalStats = useMemo(() => {
     const totals = { ...baseStats };
@@ -75,36 +96,37 @@ export function useEquipment() {
     setSelectedItem(item);
   };
 
-  const equipItem = (itemToEquip) => {
+  // Equip to auto-selected slot (double-click behavior)
+  const equipItem = useCallback((itemToEquip) => {
     setEquipmentState((previousState) => {
-      const currentlyEquipped = previousState.equipped[itemToEquip.slot];
-      const swapIndex = previousState.inventory.findIndex(
-        (inventoryItem) => inventoryItem.id === itemToEquip.id,
-      );
+      const slotIds = getEquipSlotIds(itemToEquip.slot);
 
-      const nextInventory = [...previousState.inventory];
-
-      if (swapIndex !== -1) {
-        if (currentlyEquipped) {
-          nextInventory[swapIndex] = currentlyEquipped;
-        } else {
-          nextInventory.splice(swapIndex, 1);
+      let targetSlotId = slotIds[0];
+      for (const id of slotIds) {
+        if (!previousState.equipped[id]) {
+          targetSlotId = id;
+          break;
         }
-      } else if (currentlyEquipped) {
-        nextInventory.push(currentlyEquipped);
       }
 
-      return {
-        equipped: {
-          ...previousState.equipped,
-          [itemToEquip.slot]: itemToEquip,
-        },
-        inventory: nextInventory,
-      };
+      return performEquip(previousState, itemToEquip, targetSlotId);
     });
 
-    setSelectedItem(itemToEquip);
-  };
+    setSelectedItem(null);
+    setHoveredItem(null);
+  }, []);
+
+  // Equip to a specific slot (drag-and-drop behavior)
+  const equipItemToSlot = useCallback((itemToEquip, slotId) => {
+    if (!canEquipToSlot(itemToEquip, slotId)) return;
+
+    setEquipmentState((previousState) =>
+      performEquip(previousState, itemToEquip, slotId),
+    );
+
+    setSelectedItem(null);
+    setHoveredItem(null);
+  }, []);
 
   const unequipItem = (slotId) => {
     setEquipmentState((previousState) => {
@@ -127,6 +149,7 @@ export function useEquipment() {
   return {
     activeFilter,
     equipped,
+    equippedForPreview,
     filteredItems,
     inventory,
     previewItem,
@@ -135,7 +158,48 @@ export function useEquipment() {
     clearHoverPreview,
     selectItem,
     equipItem,
+    equipItemToSlot,
     unequipItem,
     totalStats,
+  };
+}
+
+function performEquip(state, itemToEquip, targetSlotId) {
+  const currentlyEquipped = state.equipped[targetSlotId];
+  const swapIndex = state.inventory.findIndex(
+    (inventoryItem) => inventoryItem.id === itemToEquip.id,
+  );
+
+  const nextInventory = [...state.inventory];
+  const nextEquipped = { ...state.equipped };
+
+  // Replace the item in inventory (swap or remove)
+  if (swapIndex !== -1) {
+    if (currentlyEquipped) {
+      nextInventory[swapIndex] = currentlyEquipped;
+    } else {
+      nextInventory.splice(swapIndex, 1);
+    }
+  } else if (currentlyEquipped) {
+    nextInventory.push(currentlyEquipped);
+  }
+
+  nextEquipped[targetSlotId] = itemToEquip;
+
+  // Two-handed weapon conflict: unequip shield when equipping a two-handed weapon
+  if (targetSlotId === "weapon" && itemToEquip.twoHanded && nextEquipped.shield) {
+    nextInventory.push(nextEquipped.shield);
+    nextEquipped.shield = null;
+  }
+
+  // Shield conflict: unequip two-handed weapon when equipping a shield
+  if (targetSlotId === "shield" && nextEquipped.weapon?.twoHanded) {
+    nextInventory.push(nextEquipped.weapon);
+    nextEquipped.weapon = null;
+  }
+
+  return {
+    equipped: nextEquipped,
+    inventory: nextInventory,
   };
 }
