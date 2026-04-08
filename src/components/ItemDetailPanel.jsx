@@ -3,30 +3,28 @@ import { getRarityLabel, getRarityTextClass } from "@/lib/rarity";
 
 const statKeys = ["atk", "def", "hp", "spd"];
 
-export function ItemDetailPanel({ equippedItemForSlot, previewItem }) {
+export function ItemDetailPanel({ equippedItemForSlot, onEquip, previewItem }) {
   return (
     <section className="panel" aria-label="Item details panel">
       <h2 className="panel-header">Item Details</h2>
       <div className="panel-content">
         {!previewItem ? (
-          <p className="empty-state">
-            Hover or select an item in Inventory to inspect its ability and stat
-            changes.
-          </p>
+          <p className="empty-state">Hover or select an item to inspect it.</p>
         ) : (
-          <>
-            <div>
-              <h3 className="detail-item-name">
-                {previewItem.icon} {previewItem.name}
-              </h3>
-              <div
-                className={`rarity-pill ${getRarityTextClass(previewItem.rarity)}`}
-              >
-                {getRarityLabel(previewItem.rarity)}
+          <div className="detail-panel">
+            <div className="detail-item-header">
+              <div className="detail-item-icon">{previewItem.icon}</div>
+              <div className="detail-item-info">
+                <h3 className="detail-item-name">{previewItem.name}</h3>
+                <div
+                  className={`rarity-pill ${getRarityTextClass(previewItem.rarity)}`}
+                >
+                  {getRarityLabel(previewItem.rarity)}
+                </div>
+                <p className="item-meta">
+                  {previewItem.category} &mdash; {previewItem.subcategory}
+                </p>
               </div>
-              <p className="item-meta">
-                {previewItem.category} - {previewItem.subcategory}
-              </p>
             </div>
 
             <div className="stat-comparison">
@@ -46,7 +44,15 @@ export function ItemDetailPanel({ equippedItemForSlot, previewItem }) {
                 {previewItem.ability.description}
               </p>
             </div>
-          </>
+
+            <button
+              className="equip-btn"
+              type="button"
+              onClick={() => onEquip(previewItem)}
+            >
+              Equip Item
+            </button>
+          </div>
         )}
       </div>
     </section>

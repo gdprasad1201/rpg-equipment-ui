@@ -19,9 +19,9 @@ export function StatComparisonRow({ statKey, nextValue, currentValue }) {
   return (
     <div className="comparison-row">
       <strong>{statLabels[statKey]}</strong>
-      <div className="comparison-track">
-        {currentValue} {"->"} {nextValue}
-      </div>
+      <span className="comparison-track">
+        {currentValue} &rarr; {nextValue}
+      </span>
       <span className={deltaClass}>
         {deltaPrefix}
         {delta}

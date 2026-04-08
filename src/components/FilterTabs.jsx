@@ -1,19 +1,25 @@
 import {
-  Gem,
-  Shield,
-  ShieldCheck,
+  CircleDot,
+  Crown,
+  Footprints,
+  Hand,
+  ShieldHalf,
+  Shirt,
   Sparkles,
   Sword,
-  UserCheck,
+  Wind,
 } from "lucide-react";
 
 const filterButtons = [
-  { id: "all", label: "All Items", icon: Sparkles },
-  { id: "weapons", label: "Weapons", icon: Sword },
-  { id: "armor", label: "Armor", icon: Shield },
-  { id: "shields", label: "Shields", icon: ShieldCheck },
-  { id: "accessories", label: "Accessories", icon: Gem },
-  { id: "equipped", label: "Equipped", icon: UserCheck },
+  { id: "all", label: "All", icon: Sparkles },
+  { id: "weapon", label: "Weapons", icon: Sword },
+  { id: "head", label: "Head", icon: Crown },
+  { id: "chest", label: "Chest", icon: Shirt },
+  { id: "feet", label: "Feet", icon: Footprints },
+  { id: "shield", label: "Shields", icon: ShieldHalf },
+  { id: "cloak", label: "Cloaks", icon: Wind },
+  { id: "hands", label: "Hands", icon: Hand },
+  { id: "ring", label: "Rings", icon: CircleDot },
 ];
 
 export function FilterTabs({ activeFilter, onFilterChange }) {
@@ -35,7 +41,7 @@ export function FilterTabs({ activeFilter, onFilterChange }) {
             role="tab"
             type="button"
           >
-            <Icon size={14} />
+            <Icon size={12} />
             {filter.label}
           </button>
         );
