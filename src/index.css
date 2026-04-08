@@ -663,6 +663,21 @@ body {
   font-size: 0.95rem;
 }
 
+.delta-positive {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.delta-negative {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.delta-arrow {
+  font-size: 0.6em;
+  vertical-align: middle;
+}
+
 .tooltip-ability {
   border-top: 1px solid var(--border-main);
   padding-top: 0.35rem;
