@@ -1,48 +1,45 @@
+import { useCallback, useRef } from "react";
 import { getRarityClass } from "@/lib/rarity";
+import { ItemIcon } from "@/components/ItemIcon";
 
 export function ItemCard({
   item,
-  isEquipped,
   isSelected,
   onEquip,
   onHoverStart,
   onHoverEnd,
   onSelect,
 }) {
+  const ref = useRef(null);
+
+  const handleMouseEnter = useCallback(() => {
+    if (ref.current) {
+      const rect = ref.current.getBoundingClientRect();
+      onHoverStart(item, {
+        top: rect.top,
+        left: rect.left,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+      });
+    }
+  }, [item, onHoverStart]);
+
   return (
-    <article
-      className={`item-card ${getRarityClass(item.rarity)} ${isSelected ? "selected" : ""}`}
+    <div
+      ref={ref}
+      className={`inv-slot ${getRarityClass(item.rarity)} ${isSelected ? "selected" : ""}`}
       onBlur={onHoverEnd}
-      onFocus={() => onHoverStart(item)}
-      onMouseEnter={() => onHoverStart(item)}
+      onFocus={handleMouseEnter}
+      onMouseEnter={handleMouseEnter}
       onMouseLeave={onHoverEnd}
       onClick={() => onSelect(item)}
+      onDoubleClick={() => onEquip(item)}
       tabIndex={0}
+      title={item.name}
     >
-      <div className="item-top">
-        <p className="item-name">{item.name}</p>
-        <span className="item-icon" aria-hidden="true">
-          {item.icon}
-        </span>
-      </div>
-      <div className="item-meta">
-        {item.category} - {item.subcategory}
-      </div>
-      <p className="item-ability">{item.ability.name}</p>
-      {!isEquipped ? (
-        <div className="item-actions">
-          <button
-            className="equip-btn"
-            type="button"
-            onClick={(event) => {
-              event.stopPropagation();
-              onEquip(item);
-            }}
-          >
-            Equip
-          </button>
-        </div>
-      ) : null}
-    </article>
+      <ItemIcon src={item.icon} name={item.name} />
+    </div>
   );
 }

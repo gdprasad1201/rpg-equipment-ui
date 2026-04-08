@@ -6,13 +6,15 @@ const statKeys = ["atk", "def", "hp", "spd"];
 
 const getStarterState = () => {
   const equipped = {};
-  const starterIds = new Set(Object.values(starterEquipmentIds));
+  const starterIds = new Set(
+    Object.values(starterEquipmentIds).filter(Boolean),
+  );
 
   for (const slot of equipmentSlots) {
-    const starterItem = items.find(
-      (item) => item.id === starterEquipmentIds[slot.id],
-    );
-    equipped[slot.id] = starterItem ?? null;
+    const starterId = starterEquipmentIds[slot.id];
+    equipped[slot.id] = starterId
+      ? (items.find((item) => item.id === starterId) ?? null)
+      : null;
   }
 
   const inventory = items.filter((item) => !starterIds.has(item.id));
@@ -30,10 +32,6 @@ export function useEquipment() {
   const filteredItems = useMemo(() => {
     if (activeFilter === "all") {
       return inventory;
-    }
-
-    if (activeFilter === "shields") {
-      return inventory.filter((item) => item.slot === "shield");
     }
 
     if (activeFilter === "equipped") {
@@ -80,11 +78,19 @@ export function useEquipment() {
   const equipItem = (itemToEquip) => {
     setEquipmentState((previousState) => {
       const currentlyEquipped = previousState.equipped[itemToEquip.slot];
-      const nextInventory = previousState.inventory.filter(
-        (inventoryItem) => inventoryItem.id !== itemToEquip.id,
+      const swapIndex = previousState.inventory.findIndex(
+        (inventoryItem) => inventoryItem.id === itemToEquip.id,
       );
 
-      if (currentlyEquipped) {
+      const nextInventory = [...previousState.inventory];
+
+      if (swapIndex !== -1) {
+        if (currentlyEquipped) {
+          nextInventory[swapIndex] = currentlyEquipped;
+        } else {
+          nextInventory.splice(swapIndex, 1);
+        }
+      } else if (currentlyEquipped) {
         nextInventory.push(currentlyEquipped);
       }
 

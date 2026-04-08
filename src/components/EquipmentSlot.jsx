@@ -1,34 +1,27 @@
-import { getRarityTextClass } from "@/lib/rarity";
+import { getRarityClass } from "@/lib/rarity";
+import { ItemIcon } from "@/components/ItemIcon";
 
 export function EquipmentSlot({ item, slot, onUnequip }) {
-  const slotName = slot.label;
-
   if (!item) {
     return (
-      <div className="slot-card">
-        <div>
-          <div className="slot-label">{slotName}</div>
-          <div className="slot-item">Empty</div>
-        </div>
+      <div className="slot-cell slot-cell--empty">
+        <span className="slot-label">{slot.label}</span>
       </div>
     );
   }
 
   return (
-    <div className="slot-card">
-      <div>
-        <div className="slot-label">{slotName}</div>
-        <div className={`slot-item ${getRarityTextClass(item.rarity)}`}>
-          {item.name}
-        </div>
-      </div>
+    <div className={`slot-cell ${getRarityClass(item.rarity)}`}>
       <button
         className="unequip-btn"
         type="button"
         onClick={() => onUnequip(slot.id)}
+        title="Unequip"
       >
-        Unequip
+        &times;
       </button>
+      <ItemIcon src={item.icon} name={item.name} className="slot-icon" />
+      <span className="slot-item-name">{item.name}</span>
     </div>
   );
 }

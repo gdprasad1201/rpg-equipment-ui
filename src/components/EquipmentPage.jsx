@@ -1,7 +1,10 @@
+import { useCallback, useRef, useState } from "react";
 import { EquippedPanel } from "@/components/EquippedPanel";
 import { InventoryPanel } from "@/components/InventoryPanel";
-import { ItemDetailPanel } from "@/components/ItemDetailPanel";
+import { ItemTooltip } from "@/components/ItemTooltip";
 import { useEquipment } from "@/hooks/useEquipment";
+
+const HOVER_CLOSE_DELAY = 100;
 
 export function EquipmentPage() {
   const {
@@ -18,16 +21,42 @@ export function EquipmentPage() {
     unequipItem,
   } = useEquipment();
 
+  const [tooltipPos, setTooltipPos] = useState(null);
+  const closeTimer = useRef(null);
+
+  const cancelClose = useCallback(() => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  }, []);
+
+  const scheduleClose = useCallback(() => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => {
+      clearHoverPreview();
+      setTooltipPos(null);
+    }, HOVER_CLOSE_DELAY);
+  }, [cancelClose, clearHoverPreview]);
+
+  const handleHoverStart = useCallback(
+    (item, rect) => {
+      cancelClose();
+      setPreviewFromHover(item);
+      setTooltipPos(rect);
+    },
+    [cancelClose, setPreviewFromHover],
+  );
+
   const equippedItemForPreviewSlot = previewItem
     ? equipped[previewItem.slot]
     : null;
 
   return (
     <main className="equipment-app">
-      <h1 className="equipment-title">RPG Equipment Manager</h1>
-      <p className="equipment-subtitle">
-        Compare gear, review abilities on hover, and equip upgrades instantly.
-      </p>
+      <div className="equipment-header">
+        <h1 className="equipment-title">Equipment</h1>
+      </div>
       <div className="panel-grid">
         <EquippedPanel
           equipped={equipped}
@@ -39,16 +68,21 @@ export function EquipmentPage() {
           filteredItems={filteredItems}
           onEquipItem={equipItem}
           onFilterChange={setFilter}
-          onHoverEnd={clearHoverPreview}
-          onHoverStart={setPreviewFromHover}
+          onHoverEnd={scheduleClose}
+          onHoverStart={handleHoverStart}
           onSelectItem={selectItem}
           previewItem={previewItem}
         />
-        <ItemDetailPanel
-          equippedItemForSlot={equippedItemForPreviewSlot}
-          previewItem={previewItem}
-        />
       </div>
+      {previewItem && tooltipPos ? (
+        <ItemTooltip
+          equippedItemForSlot={equippedItemForPreviewSlot}
+          item={previewItem}
+          onMouseEnter={cancelClose}
+          onMouseLeave={scheduleClose}
+          position={tooltipPos}
+        />
+      ) : null}
     </main>
   );
 }

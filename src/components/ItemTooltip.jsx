@@ -1,0 +1,118 @@
+import { useLayoutEffect, useRef } from "react";
+import { getRarityLabel, getRarityTextClass } from "@/lib/rarity";
+import { ItemIcon } from "@/components/ItemIcon";
+
+const statKeys = ["atk", "def", "hp", "spd"];
+const statLabels = { atk: "Attack", def: "Defense", hp: "Health", spd: "Speed" };
+const TOOLTIP_GAP = 10;
+
+function TooltipCard({ item, label, comparedItem }) {
+  return (
+    <div className="tooltip-card">
+      <p className="tooltip-card-label">{label}</p>
+      <div className="tooltip-header">
+        <div className="tooltip-icon">
+          <ItemIcon src={item.icon} name={item.name} />
+        </div>
+        <div className="tooltip-info">
+          <h3 className="tooltip-name">{item.name}</h3>
+          <span className={`rarity-pill ${getRarityTextClass(item.rarity)}`}>
+            {getRarityLabel(item.rarity)}
+          </span>
+          <p className="tooltip-meta">
+            {item.category} &mdash; {item.subcategory}
+          </p>
+        </div>
+      </div>
+
+      <div className="tooltip-stats">
+        {statKeys.map((key) => {
+          const value = item.stats[key] ?? 0;
+          const delta = comparedItem
+            ? value - (comparedItem.stats[key] ?? 0)
+            : null;
+
+          return (
+            <div className="tooltip-stat-row" key={key}>
+              <span className="tooltip-stat-label">{statLabels[key]}</span>
+              <span className="tooltip-stat-value">
+                {value}
+                {delta !== null && delta !== 0 ? (
+                  <span
+                    className={delta > 0 ? "delta-positive" : "delta-negative"}
+                  >
+                    {" "}
+                    {delta > 0 ? "+" : ""}
+                    {delta}
+                  </span>
+                ) : null}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="tooltip-ability">
+        <h4 className="ability-name">{item.ability.name}</h4>
+        <p className="ability-description">{item.ability.description}</p>
+      </div>
+    </div>
+  );
+}
+
+export function ItemTooltip({
+  equippedItemForSlot,
+  item,
+  onMouseEnter,
+  onMouseLeave,
+  position,
+}) {
+  const ref = useRef(null);
+
+  useLayoutEffect(() => {
+    const tooltip = ref.current;
+    if (!tooltip || !position) return;
+
+    const tooltipRect = tooltip.getBoundingClientRect();
+    const viewportW = window.innerWidth;
+    const viewportH = window.innerHeight;
+
+    let left = position.right + TOOLTIP_GAP;
+    let top = position.top;
+
+    if (left + tooltipRect.width > viewportW - 10) {
+      left = position.left - tooltipRect.width - TOOLTIP_GAP;
+    }
+
+    if (top + tooltipRect.height > viewportH - 10) {
+      top = viewportH - tooltipRect.height - 10;
+    }
+
+    top = Math.max(10, top);
+    left = Math.max(10, left);
+
+    tooltip.style.top = `${top}px`;
+    tooltip.style.left = `${left}px`;
+  }, [position]);
+
+  const showComparison =
+    equippedItemForSlot && equippedItemForSlot.id !== item.id;
+
+  return (
+    <div
+      ref={ref}
+      className="item-tooltip-wrapper"
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+    >
+      <TooltipCard
+        item={item}
+        label={showComparison ? "New Item" : "Item"}
+        comparedItem={showComparison ? equippedItemForSlot : null}
+      />
+      {showComparison ? (
+        <TooltipCard item={equippedItemForSlot} label="Equipped" />
+      ) : null}
+    </div>
+  );
+}
